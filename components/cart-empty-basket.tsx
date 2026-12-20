@@ -28,7 +28,7 @@ const CartEmptyBasket = (props: Props) => {
               color="white"
               className="size-4 mr-1 hover:invert-0"
             />
-            <span>start shoping</span>
+            <span>start shopping</span>
           </Link>
         </div>
       </div>

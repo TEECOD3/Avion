@@ -6,49 +6,53 @@ import { demoAccount, useDemoSession } from "@/stores/demo-session"
 
 import { Avatar, AvatarFallback } from "./ui/avatar"
 
-type Props = {}
-
-const ProfileHeader = (props: Props) => {
+const ProfileHeader = () => {
   const pathname = usePathname()
   const signedIn = useDemoSession((state) => state.signedIn)
 
-  let currentHeaderDescription = "update your avion profile"
-  let textdesc = "my avion account"
+  let currentHeaderDescription =
+    "Manage your Avion profile and shipping details"
+  let textdesc = "My Avion Account"
 
   switch (pathname) {
     case "/profile":
-      currentHeaderDescription = "update your avion profile"
-      textdesc = "my avion account"
+    case "/profile/my-avion-account":
+      currentHeaderDescription =
+        "Manage your Avion profile and shipping details"
+      textdesc = "My Avion Account"
       break
     case "/profile/orders":
-      currentHeaderDescription = "your order history"
-      textdesc = "orders"
+      currentHeaderDescription =
+        "Track deliveries and review your order history"
+      textdesc = "Orders"
       break
     case "/profile/inbox":
-      currentHeaderDescription = "your lastest inbox messages"
-      textdesc = "inbox"
+      currentHeaderDescription =
+        "Delivery updates, studio previews, and workshop notes"
+      textdesc = "Inbox"
       break
     case "/profile/saved-items":
-      currentHeaderDescription = "your order history"
-      textdesc = "saved items"
+      currentHeaderDescription = "Pieces you saved to your favourites"
+      textdesc = "Saved Items"
       break
     default:
       break
   }
 
   return (
-    <div className="flex gap-x-6 items-center">
-      <div className="">
-        <Avatar className="size-14">
-          <AvatarFallback>{signedIn ? "AD" : "G"}</AvatarFallback>
-        </Avatar>
-      </div>
+    <div className="flex gap-x-5 items-center">
+      <Avatar className="size-14 border border-border-gray">
+        <AvatarFallback className="bg-dark-primary text-white font-clash-display text-lg">
+          {signedIn ? "AD" : "G"}
+        </AvatarFallback>
+      </Avatar>
       <div className="flex flex-col gap-y-1">
-        <div className="space-x-2  text-black/80 capitalize text-base font-semibold  lg:text-xl">
-          <span className="mr-1">{signedIn ? demoAccount.name : "Guest"}</span>/
-          <span className="ml-1">{textdesc}</span>
+        <div className="flex flex-wrap items-center gap-x-2 text-dark-primary text-base font-clash-display font-medium lg:text-xl">
+          <span>{signedIn ? demoAccount.name : "Guest"}</span>
+          <span className="text-light-text">/</span>
+          <span>{textdesc}</span>
         </div>
-        <p className="text-muted-foreground capitalize">
+        <p className="text-muted-foreground text-sm">
           {currentHeaderDescription}
         </p>
       </div>

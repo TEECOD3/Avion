@@ -50,12 +50,13 @@ export const Footer = (props: Props) => {
             <h4 className="font-clash-display capitalize text-white ">Menu</h4>
             <ul className="flex flex-col gap-y-2 mt-6">
               {menuLinks.map((menu, idx) => (
-                <span
+                <Link
                   key={idx}
-                  className="capitalize hover:underline hover:underline-offset-4 cursor-pointer"
+                  href={menu.link}
+                  className="capitalize hover:underline hover:underline-offset-4 hover:text-white transition-colors cursor-pointer"
                 >
                   {menu.label}
-                </span>
+                </Link>
               ))}
             </ul>
           </div>
@@ -66,12 +67,13 @@ export const Footer = (props: Props) => {
             </h4>
             <ul className="flex flex-col gap-y-2 mt-6">
               {category.map((menu, idx) => (
-                <span
+                <Link
                   key={idx}
-                  className="capitalize hover:underline hover:underline-offset-4 cursor-pointer"
+                  href={menu.link}
+                  className="capitalize hover:underline hover:underline-offset-4 hover:text-white transition-colors cursor-pointer"
                 >
                   {menu.label}
-                </span>
+                </Link>
               ))}
             </ul>
           </div>
@@ -82,12 +84,13 @@ export const Footer = (props: Props) => {
             </h4>
             <ul className="flex flex-col gap-y-2 mt-6">
               {ourcompany.map((company, idx) => (
-                <span
+                <Link
                   key={idx}
-                  className="capitalize hover:underline hover:underline-offset-4 cursor-pointer"
+                  href={company.link}
+                  className="capitalize hover:underline hover:underline-offset-4 hover:text-white transition-colors cursor-pointer"
                 >
                   {company.label}
-                </span>
+                </Link>
               ))}
             </ul>
           </div>

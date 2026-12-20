@@ -12,14 +12,11 @@ const Hero = (props: Props) => {
     <section className="relative h-96 w-full lg:h-[39rem]">
       <div className="container my-10 lg:hidden">
         <div className="relative h-full">
-          <p
-            className="font-clash-display text-header-3  text-black;
-]"
-          >
+          <p className="font-clash-display text-header-3 text-black">
             Luxury homeware for people who love timeless design quality
           </p>
           <p className="text-light-text mt-6">
-            Shop the new Spring 2022 collection today
+            Shop the new Winter 2026 studio collection today
           </p>
 
           <Link
@@ -47,14 +44,11 @@ const Hero = (props: Props) => {
 
       <div className="absolute right-20 top-20 hidden h-[26rem] w-[39.5rem] bg-white p-12 lg:block">
         <div className="relative h-full">
-          <p
-            className="font-clash-display text-header-2  text-black;
-]"
-          >
+          <p className="font-clash-display text-header-2 text-black">
             Luxury homeware for people who love timeless design quality
           </p>
           <p className="text-light-text mt-6">
-            Shop the new Spring 2022 collection today
+            Shop the new Winter 2026 studio collection today
           </p>
           <Link
             href="/product-listing"

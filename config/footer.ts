@@ -17,19 +17,19 @@ export const footerSocialsLinks = [
 export const menuLinks = [
   {
     label: "new arrivals",
-    link: "/",
+    link: "/product-listing?sort=date",
   },
   {
     label: "best sellers",
-    link: "/",
+    link: "/product-listing?sort=popular",
   },
   {
     label: "recently viewed",
-    link: "/",
+    link: "/product-listing",
   },
   {
     label: "all products",
-    link: "/",
+    link: "/product-listing",
   },
 ]
 
@@ -37,22 +37,27 @@ export const category = [
   {
     label: "crockery",
     value: "crockery",
+    link: "/product-listing?category=crockery",
   },
   {
-    label: "funiture",
-    value: "funiture",
+    label: "tables",
+    value: "tables",
+    link: "/product-listing?category=tables",
   },
   {
     label: "homeware",
     value: "homeware",
+    link: "/product-listing?category=homeware",
   },
   {
     label: "plant pots",
-    value: "plantpots",
+    value: "plant-pots",
+    link: "/product-listing?category=plant-pots",
   },
   {
     label: "chairs",
     value: "chairs",
+    link: "/product-listing?category=chairs",
   },
 ]
 
@@ -63,7 +68,7 @@ export const ourcompany = [
   },
   {
     label: "Contact us",
-    link: "/",
+    link: "/profile/inbox",
   },
   {
     label: "privacy",

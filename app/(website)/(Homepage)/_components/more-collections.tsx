@@ -17,8 +17,8 @@ const MoreCollection = (props: Props) => {
             It started with a small idea
           </h4>
           <p className="text-sm lg:text-base">
-            A global brand with local beginnings, our story begain in a small
-            studio in South London in early 2014
+            A global brand with local beginnings, our story began in a small
+            studio in South London in early 2014.
           </p>
         </div>
         <div className="w-full">

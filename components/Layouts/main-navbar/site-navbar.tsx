@@ -37,7 +37,7 @@ export const Navbar = () => {
         <div className="text-white text-[10px] lg:text-base flex items-center font-light justify-center">
           <icons.Deliverywhite className="mr-1" />
           <span>
-            Free delivery on all orders over £50 with code easter checkout
+            Free delivery on all orders over £50 with code AVION50 at checkout
           </span>
         </div>
       </div>
