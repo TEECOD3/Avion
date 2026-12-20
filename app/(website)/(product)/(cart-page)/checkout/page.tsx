@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { selectSubtotal, useCartStore } from "@/stores/cart"
+import { checkoutSignInPath, useDemoSession } from "@/stores/demo-session"
 
 import { Button } from "@/components/ui/button"
 import CartEmptyBasket from "@/components/cart-empty-basket"
@@ -13,15 +15,23 @@ const currency = new Intl.NumberFormat("en-GB", {
 })
 
 export default function CheckoutPage() {
+  const router = useRouter()
   const items = useCartStore((state) => state.items)
   const subtotal = useCartStore(selectSubtotal)
   const clearCart = useCartStore((state) => state.clearCart)
+  const signedIn = useDemoSession((state) => state.signedIn)
   const [mounted, setMounted] = useState(false)
   const [orderTotal, setOrderTotal] = useState<number | null>(null)
 
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  const needsSignIn = mounted && items.length > 0 && !signedIn
+
+  useEffect(() => {
+    if (needsSignIn) router.replace(checkoutSignInPath)
+  }, [needsSignIn, router])
 
   const placeDemoOrder = () => {
     setOrderTotal(subtotal)
@@ -44,6 +54,8 @@ export default function CheckoutPage() {
         </h1>
         {!mounted ? (
           <p role="status">Loading your cart…</p>
+        ) : needsSignIn ? (
+          <p role="status">Opening sign-in…</p>
         ) : orderTotal !== null ? (
           <div className="space-y-4 bg-white p-6">
             <h2 className="font-clash-display text-2xl" role="status">

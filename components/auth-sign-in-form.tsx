@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { demoAccount, useDemoSession } from "@/stores/demo-session"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -9,7 +11,6 @@ import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -18,12 +19,13 @@ import {
 import { Input } from "@/components/ui/input"
 
 const formSchema = z.object({
-  email: z.string().email(),
-  password: z.string(),
+  email: z.string().trim().email("Enter a valid email address."),
+  password: z.string().min(1, "Enter your password."),
 })
 
-export default function SigninForm() {
-  // 1. Define your form.
+export default function SigninForm({ forCheckout }: { forCheckout: boolean }) {
+  const router = useRouter()
+  const signIn = useDemoSession((state) => state.signIn)
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -31,14 +33,41 @@ export default function SigninForm() {
       password: "",
     },
   })
-  // 2. Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
-    console.log(values)
+  function onSubmit({ email, password }: z.infer<typeof formSchema>) {
+    if (!signIn(email, password)) {
+      form.setError("root", {
+        message: "Use the demo email and password shown above.",
+      })
+      return
+    }
+
+    router.replace(forCheckout ? "/checkout" : "/profile")
   }
+
   return (
-    <div className="w-full ">
+    <div className="w-full space-y-4">
+      <div className="space-y-2 rounded-md bg-light-gray p-4 text-sm">
+        <h2 className="font-semibold text-dark-primary">Demo account</h2>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+          <dt>Email</dt>
+          <dd className="break-all font-mono">{demoAccount.email}</dd>
+          <dt>Password</dt>
+          <dd className="font-mono">{demoAccount.password}</dd>
+        </dl>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            form.reset({
+              email: demoAccount.email,
+              password: demoAccount.password,
+            })
+          }}
+        >
+          Fill demo details
+        </Button>
+      </div>
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
@@ -51,7 +80,12 @@ export default function SigninForm() {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter your email" {...field} />
+                  <Input
+                    type="email"
+                    autoComplete="username"
+                    placeholder="Enter your email"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -64,21 +98,31 @@ export default function SigninForm() {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter your password" {...field} />
+                  <Input
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Enter your password"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <div className="flex gap-x-1 items-center">
-            <p className="text-muted-foreground text-sm">
-              Don&apos; have an account yet?
+          {form.formState.errors.root?.message && (
+            <p role="alert" className="text-sm text-destructive">
+              {form.formState.errors.root.message}
             </p>
-            <Link href={"/sign-up"}>
-              <span className="capitalize hover:underline text-sm">signup</span>
+          )}
+          <div className="flex flex-wrap items-center gap-4">
+            <Button type="submit">Sign in</Button>
+            <Link
+              href={forCheckout ? "/cart-basket" : "/"}
+              className="text-sm underline underline-offset-4"
+            >
+              {forCheckout ? "Back to cart" : "Back to shop"}
             </Link>
           </div>
-          <Button type="submit">Sign in</Button>
         </form>
       </Form>
     </div>

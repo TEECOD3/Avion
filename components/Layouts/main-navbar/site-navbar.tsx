@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { selectTotalItems, useCartStore } from "@/stores/cart"
+import { useDemoSession } from "@/stores/demo-session"
 import { selectFavouritesCount, useFavouritesStore } from "@/stores/favourites"
 import { useSearchModal } from "@/stores/modals/search-modal"
 import { motion } from "framer-motion"
@@ -19,7 +20,7 @@ export const Navbar = () => {
   const totalItems = useCartStore(selectTotalItems)
   const favouritesCount = useFavouritesStore(selectFavouritesCount)
   const [mounted, setMounted] = useState(false)
-  const loggedin = true
+  const signedIn = useDemoSession((state) => state.signedIn)
 
   useEffect(() => {
     setMounted(true)
@@ -27,6 +28,8 @@ export const Navbar = () => {
 
   const cartBadge = mounted ? totalItems : 0
   const favBadge = mounted ? favouritesCount : 0
+  const accountPath = mounted && signedIn ? "/profile" : "/sign-in"
+  const accountLabel = mounted && signedIn ? "My account" : "Sign in"
 
   return (
     <>
@@ -105,9 +108,9 @@ export const Navbar = () => {
               transition={springs.pill}
             >
               <Link
-                href={`${loggedin ? "/profile" : "/sign-up"}`}
+                href={accountPath}
                 className="block p-1"
-                passHref
+                aria-label={accountLabel}
               >
                 <icons.user className="size-4 cursor-pointer lg:size-6" />
               </Link>
@@ -141,11 +144,7 @@ export const Navbar = () => {
               <icons.cart className="cursor-pointer size-6" />
               <AnimatedBadge count={cartBadge} className="bg-dark-primary" />
             </Link>
-            <Link
-              href={`${loggedin ? "/profile" : "/sign-up"}`}
-              className="p-1"
-              passHref
-            >
+            <Link href={accountPath} className="p-1" aria-label={accountLabel}>
               <icons.user className="cursor-pointer size-6" />
             </Link>
           </div>

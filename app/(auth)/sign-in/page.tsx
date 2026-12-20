@@ -1,14 +1,18 @@
 import SigninForm from "@/components/auth-sign-in-form"
 import { HandWave } from "@/components/custom-icons/wave"
 
-type Props = {}
+type Props = {
+  searchParams: { next?: string | string[] }
+}
 
 export const metadata = {
   title: "Sign in",
   description: "sign in your avion account",
 }
 
-const page = (props: Props) => {
+const page = ({ searchParams }: Props) => {
+  const forCheckout = searchParams.next === "/checkout"
+
   return (
     <>
       <div className="flex items-center justify-center h-full w-full min-h-[100dvh] ">
@@ -18,11 +22,13 @@ const page = (props: Props) => {
               <span>Avion , Welcome back </span> <HandWave className="size-8" />
             </h1>
             <p className="text-muted-foreground text-sm">
-              Sign in to avion ecommerce
+              {forCheckout
+                ? "Sign in to continue to checkout"
+                : "Sign in to Avion"}
             </p>
           </header>
           <div className="max-w-6xl mx-auto w-[20rem] sm:w-[25rem]">
-            <SigninForm />
+            <SigninForm forCheckout={forCheckout} />
           </div>
         </div>
       </div>
