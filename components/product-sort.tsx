@@ -1,6 +1,9 @@
-import React from "react"
-import { Value } from "@radix-ui/react-select"
+"use client"
 
+import React from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+
+import { sortOptions } from "@/config/product"
 import {
   Select,
   SelectContent,
@@ -9,32 +12,26 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-type Props = {}
+const ProductSort = () => {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const currentSort = searchParams.get("sort") ?? "date"
 
-const sortoptions = [
-  {
-    name: "By Date",
-    Value: "date",
-  },
-  {
-    name: "Price low to high",
-    Value: "asc",
-  },
-  {
-    name: "Price High to low",
-    Value: "dsc",
-  },
-]
+  const handleSortChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+    params.set("sort", value)
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+  }
 
-const ProductSort = (props: Props) => {
   return (
-    <Select>
-      <SelectTrigger className="w-[180px]">
+    <Select value={currentSort} onValueChange={handleSortChange}>
+      <SelectTrigger className="w-[190px]">
         <SelectValue placeholder="Sort By" />
       </SelectTrigger>
       <SelectContent>
-        {sortoptions.map((sort, sortidx) => (
-          <SelectItem value={sort.Value} key={sortidx}>
+        {sortOptions.map((sort) => (
+          <SelectItem value={sort.value} key={sort.value}>
             {sort.name}
           </SelectItem>
         ))}
