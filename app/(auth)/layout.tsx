@@ -15,19 +15,19 @@ export default function AuthLayout({
   children: React.ReactNode
 }) {
   return (
-    <main className="grid grid-cols-1 lg:grid-cols-2">
-      <div className="relative h-screen w-full hidden lg:block">
+    <main className="grid min-h-[100dvh] lg:grid-cols-2">
+      <div className="relative top-0 hidden h-[100dvh] self-start bg-stone-200 lg:sticky lg:block">
         <Image
           src={Authimage}
-          alt="Authheroimage"
-          className="object-cover h-full w-full"
+          alt=""
+          className="object-cover"
           fill
-          sizes="300px"
+          sizes="(min-width: 1024px) 50vw, 0px"
           priority
           placeholder="blur"
         />
       </div>
-      <div className="px-4">{children} </div>
+      <div className="min-w-0">{children}</div>
     </main>
   )
 }

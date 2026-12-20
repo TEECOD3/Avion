@@ -16,8 +16,10 @@ import ProfileInboxwidget from "../profile-inbox-widget"
 const ProfileModal = () => {
   const router = useRouter()
   const signedIn = useDemoSession((state) => state.signedIn)
+  const [activeTab, setActiveTab] = useState("account")
   const [messages, setMessages] = useState(INITIAL_INBOX_MESSAGES.slice(0, 3))
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const isInbox = activeTab === "inbox"
 
   const onclose = () => {
     router.back()
@@ -36,7 +38,11 @@ const ProfileModal = () => {
         {!signedIn ? (
           <ProfileAccount />
         ) : (
-          <Tabs defaultValue="account" className="w-full">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
             <TabsList className="w-full mt-4">
               <TabsTrigger
                 value="account"
@@ -69,11 +75,12 @@ const ProfileModal = () => {
               </div>
             </TabsContent>
             <Link
-              href="/profile/my-avion-account"
+              href={isInbox ? "/profile/inbox" : "/profile/my-avion-account"}
+              replace
               className="mt-4 cursor-pointer capitalize text-sm text-muted-foreground flex items-center hover:underline hover:underline-offset-4"
             >
-              <span>view full profile</span>{" "}
-              <icons.ArrowUpRight className="size-4" />
+              <span>{isInbox ? "View full inbox" : "View full profile"}</span>
+              <icons.ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </Tabs>
         )}
