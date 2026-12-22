@@ -6,7 +6,14 @@ import { selectTotalItems, useCartStore } from "@/stores/cart"
 import { demoAccount, useDemoSession } from "@/stores/demo-session"
 import { selectFavouritesCount, useFavouritesStore } from "@/stores/favourites"
 import { motion } from "framer-motion"
-import { Mail, MapPin, Package, ShieldCheck, UserRound } from "lucide-react"
+import {
+  Mail,
+  MapPin,
+  Package,
+  ShieldCheck,
+  Truck,
+  UserRound,
+} from "lucide-react"
 
 import { springs } from "@/lib/motion/tokens"
 import { useHydrated } from "@/hooks/use-hydrated"
@@ -16,6 +23,17 @@ import { RevealGroup } from "./motion/reveal"
 import ProfileEmptyState from "./profile-empty-state"
 import { AccountSkeleton } from "./skeletons/profile-skeletons"
 import StatusBadge from "./status-badge"
+
+const DETAIL_CARD = "flex flex-col border border-border-gray"
+const DETAIL_CARD_HEADER =
+  "flex min-h-12 items-center justify-between gap-3 border-b border-border-gray px-5 py-3"
+const DETAIL_CARD_LABEL = "text-xs uppercase tracking-wider text-light-text"
+
+const ACCOUNT_FACTS = [
+  { icon: Mail, text: demoAccount.email },
+  { icon: Package, text: "Member since March 2024" },
+  { icon: Truck, text: "Free next-day delivery" },
+]
 
 const METRIC_CARD =
   "border border-border-gray bg-light-gray/60 p-4 transition-colors duration-300 hover:border-border-dark hover:bg-light-gray"
@@ -70,40 +88,48 @@ const ProfileAccount = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div data-reveal className="space-y-3 border border-border-gray p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h4 className="font-clash-display text-base text-dark-primary">
-              Account Details
-            </h4>
+        <section data-reveal className={DETAIL_CARD}>
+          <header className={DETAIL_CARD_HEADER}>
+            <h4 className={DETAIL_CARD_LABEL}>Account details</h4>
             <StatusBadge>
               <ShieldCheck className="size-3" />
               Avion Club
             </StatusBadge>
-          </div>
-          <div className="space-y-1.5 text-sm text-[#505977]">
-            <p className="font-medium text-dark-primary">{demoAccount.name}</p>
-            <p className="flex items-center gap-2">
-              <Mail className="size-3.5 text-light-text" />
-              <span>{demoAccount.email}</span>
+          </header>
+          <div className="space-y-3 p-5">
+            <p className="font-clash-display text-lg text-dark-primary">
+              {demoAccount.name}
             </p>
-            <p className="flex items-center gap-2 text-xs text-light-text pt-1">
-              <Package className="size-3.5" />
-              <span>Member since March 2024 · Free next-day delivery</span>
-            </p>
+            <ul className="space-y-2 text-sm text-[#505977]">
+              {ACCOUNT_FACTS.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-2.5">
+                  <Icon className="mt-0.5 size-4 shrink-0 text-light-text" />
+                  <span className="min-w-0 break-words">{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </section>
 
-        <div data-reveal className="space-y-3 border border-border-gray p-5">
-          <div className="flex items-center gap-2">
-            <MapPin className="size-4 text-dark-primary" />
-            <h4 className="font-clash-display text-base text-dark-primary">
-              Default Shipping Address
-            </h4>
+        <section data-reveal className={DETAIL_CARD}>
+          <header className={DETAIL_CARD_HEADER}>
+            <h4 className={DETAIL_CARD_LABEL}>Default shipping address</h4>
+          </header>
+          <div className="flex flex-1 items-start gap-4 p-5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border-gray bg-light-gray">
+              <MapPin className="size-4 text-dark-primary" />
+            </span>
+            <div className="space-y-1">
+              <p className="font-clash-display text-lg text-dark-primary">
+                No address saved yet
+              </p>
+              <p className="text-sm text-light-text">
+                Your delivery address will appear here once it is saved to your
+                account.
+              </p>
+            </div>
           </div>
-          <address className="not-italic text-sm text-[#505977] space-y-1 leading-relaxed">
-            <p>No shipping address saved.</p>
-          </address>
-        </div>
+        </section>
       </div>
 
       <div data-reveal>
