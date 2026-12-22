@@ -9,19 +9,21 @@ import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { EASE_OUT } from "@/lib/motion/tokens"
 import { cn } from "@/lib/utils"
 
+import StatusBadge, { type StatusTone } from "./status-badge"
+
 type Props = {
   message: InboxMessage
   expanded: boolean
   onToggle: () => void
 }
 
-const CATEGORY_STYLES: Record<InboxMessage["category"], string> = {
-  Delivery: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  "Studio News": "bg-indigo-50 text-dark-primary border-indigo-200",
-  "Order Update": "bg-sky-50 text-sky-800 border-sky-200",
-  Feedback: "bg-amber-50 text-amber-800 border-amber-200",
-  Billing: "bg-slate-100 text-slate-700 border-slate-200",
-  "Care Guide": "bg-stone-100 text-stone-700 border-stone-200",
+const CATEGORY_TONES: Record<InboxMessage["category"], StatusTone> = {
+  Delivery: "success",
+  "Studio News": "brand",
+  "Order Update": "notice",
+  Feedback: "warning",
+  Billing: "muted",
+  "Care Guide": "neutral",
 }
 
 const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
@@ -29,7 +31,7 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
     <motion.div
       layout
       className={cn(
-        "border transition-colors",
+        "border transition-colors duration-300",
         message.unread
           ? "border-dark-primary/30 bg-light-gray/70"
           : "border-border-gray bg-white hover:bg-light-gray/40"
@@ -48,14 +50,9 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
                 aria-label="Unread message"
               />
             )}
-            <span
-              className={cn(
-                "text-[11px] font-medium px-2 py-0.5 border uppercase tracking-wider",
-                CATEGORY_STYLES[message.category]
-              )}
-            >
+            <StatusBadge tone={CATEGORY_TONES[message.category]}>
               {message.category}
-            </span>
+            </StatusBadge>
             {message.orderRef && (
               <span className="text-xs text-light-text font-mono">
                 #{message.orderRef}
@@ -66,7 +63,7 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
             <span>{message.date}</span>
             <ChevronDown
               className={cn(
-                "size-4 transition-transform duration-200",
+                "size-4 transition-transform duration-300",
                 expanded && "rotate-180"
               )}
             />
@@ -83,7 +80,7 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
         </h4>
 
         {!expanded && (
-          <p className="text-muted-foreground text-sm line-clamp-2">
+          <p className="text-light-text text-sm line-clamp-2">
             {message.preview}
           </p>
         )}
@@ -96,7 +93,7 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: EASE_OUT }}
+            transition={{ duration: 0.32, ease: EASE_OUT }}
             className="overflow-hidden"
           >
             <div className="px-4 lg:px-5 pb-5 pt-1 border-t border-border-gray/70 space-y-4">
@@ -106,10 +103,10 @@ const ProfileInboxwidget = ({ message, expanded, onToggle }: Props) => {
               {message.ctaHref && message.ctaLabel && (
                 <Link
                   href={message.ctaHref}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-dark-primary underline underline-offset-4 hover:text-primary"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-dark-primary underline underline-offset-4 hover:text-primary"
                 >
                   <span>{message.ctaLabel}</span>
-                  <ArrowUpRight className="size-3.5" />
+                  <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               )}
             </div>

@@ -7,14 +7,15 @@ import { Product, PRODUCTS } from "@/data/products"
 
 import { takeOff } from "@/lib/motion/flight"
 import { isPlainNavigation } from "@/lib/motion/flight-box"
-import { cn } from "@/lib/utils"
+
+import StatusBadge, { type StatusTone } from "./status-badge"
 
 type Props = {
   product?: Product
   status?: string
   orderNumber?: string
   orderDate?: string
-  statusTone?: "success" | "info" | "muted"
+  statusTone?: StatusTone
 }
 
 export default function OrderItem({
@@ -22,19 +23,15 @@ export default function OrderItem({
   status = "Out for delivery",
   orderNumber = "AVN-8492",
   orderDate = "18 Dec 2026",
-  statusTone = "info",
+  statusTone = "brand",
 }: Props) {
   const thumbRef = useRef<HTMLAnchorElement>(null)
 
-  const badgeStyle =
-    statusTone === "success"
-      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-      : statusTone === "muted"
-        ? "bg-slate-100 text-slate-600 border-slate-200"
-        : "bg-indigo-50 text-dark-primary border-indigo-200"
-
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-[1.6fr_auto] mt-1 gap-4 items-center py-4 border-b border-border-gray">
+    <div
+      data-reveal
+      className="grid grid-cols-1 items-center gap-4 py-5 sm:grid-cols-[1fr_auto]"
+    >
       <div className="flex gap-x-5 items-center">
         <Link
           ref={thumbRef}
@@ -49,21 +46,14 @@ export default function OrderItem({
           <Image
             src={product.image}
             alt={product.name}
-            className="object-cover object-center hover:scale-105 transition-transform duration-500"
+            className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
             fill
             sizes="140px"
           />
         </Link>
         <div className="flex flex-col gap-y-1.5 text-dark-primary min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={cn(
-                "text-[11px] uppercase tracking-wider px-2 py-0.5 border font-medium",
-                badgeStyle
-              )}
-            >
-              {status}
-            </span>
+            <StatusBadge tone={statusTone}>{status}</StatusBadge>
             <span className="text-xs text-light-text font-mono">
               #{orderNumber}
             </span>
@@ -87,7 +77,7 @@ export default function OrderItem({
       <div className="flex sm:justify-end">
         <Link
           href={`/product-listing/product/${product.id}`}
-          className="font-clash-display text-sm text-dark-primary hover:underline underline-offset-4 border border-border-gray px-4 py-2 hover:bg-light-gray transition-colors"
+          className="border border-border-gray px-5 py-2.5 font-clash-display text-sm text-dark-primary transition-colors duration-300 hover:border-dark-primary hover:bg-dark-primary hover:text-white"
         >
           View item
         </Link>

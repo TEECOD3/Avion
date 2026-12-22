@@ -4,57 +4,57 @@ import React from "react"
 import { usePathname } from "next/navigation"
 import { demoAccount, useDemoSession } from "@/stores/demo-session"
 
+import { resolveProfileLink } from "@/config/profile"
+import { useHydrated } from "@/hooks/use-hydrated"
+import { useReveal } from "@/components/motion/reveal"
+
 import { Avatar, AvatarFallback } from "./ui/avatar"
 
 const ProfileHeader = () => {
   const pathname = usePathname()
+  const hydrated = useHydrated()
   const signedIn = useDemoSession((state) => state.signedIn)
+  const current = resolveProfileLink(pathname)
+  const isMember = hydrated && signedIn
 
-  let currentHeaderDescription =
-    "Manage your Avion profile and shipping details"
-  let textdesc = "My Avion Account"
-
-  switch (pathname) {
-    case "/profile":
-    case "/profile/my-avion-account":
-      currentHeaderDescription =
-        "Manage your Avion profile and shipping details"
-      textdesc = "My Avion Account"
-      break
-    case "/profile/orders":
-      currentHeaderDescription =
-        "Track deliveries and review your order history"
-      textdesc = "Orders"
-      break
-    case "/profile/inbox":
-      currentHeaderDescription =
-        "Delivery updates, studio previews, and workshop notes"
-      textdesc = "Inbox"
-      break
-    case "/profile/saved-items":
-      currentHeaderDescription = "Pieces you saved to your favourites"
-      textdesc = "Saved Items"
-      break
-    default:
-      break
-  }
+  const identityRef = useReveal<HTMLDivElement>()
+  const titleRef = useReveal<HTMLDivElement>({
+    replayKey: current.link,
+    delay: 0.08,
+  })
+  const descriptionRef = useReveal<HTMLDivElement>({
+    replayKey: current.link,
+    delay: 0.16,
+  })
 
   return (
-    <div className="flex gap-x-5 items-center">
-      <Avatar className="size-14 border border-border-gray">
-        <AvatarFallback className="bg-dark-primary text-white font-clash-display text-lg">
-          {signedIn ? "AD" : "G"}
+    <div ref={identityRef} className="flex items-center gap-x-5">
+      <Avatar data-reveal className="size-14 border border-border-gray">
+        <AvatarFallback className="bg-dark-primary font-clash-display text-lg text-white">
+          {isMember ? "AD" : "G"}
         </AvatarFallback>
       </Avatar>
-      <div className="flex flex-col gap-y-1">
-        <div className="flex flex-wrap items-center gap-x-2 text-dark-primary text-base font-clash-display font-medium lg:text-xl">
-          <span>{signedIn ? demoAccount.name : "Guest"}</span>
-          <span className="text-light-text">/</span>
-          <span>{textdesc}</span>
+      <div className="flex min-w-0 flex-col gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-2 font-clash-display text-base font-medium text-dark-primary lg:text-xl">
+          <span data-reveal="mask" className="block overflow-hidden">
+            <span className="block">
+              {isMember ? demoAccount.name : "Guest"}
+            </span>
+          </span>
+          <span data-reveal className="text-light-text">
+            /
+          </span>
+          <div ref={titleRef} className="contents">
+            <span data-reveal="mask" className="block overflow-hidden">
+              <span className="block">{current.label}</span>
+            </span>
+          </div>
         </div>
-        <p className="text-muted-foreground text-sm">
-          {currentHeaderDescription}
-        </p>
+        <div ref={descriptionRef}>
+          <span data-reveal="mask" className="block overflow-hidden">
+            <p className="text-sm text-light-text">{current.description}</p>
+          </span>
+        </div>
       </div>
     </div>
   )

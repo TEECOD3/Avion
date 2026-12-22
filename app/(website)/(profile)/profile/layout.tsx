@@ -7,16 +7,14 @@ export default function ProfileLayout({
   children: React.ReactNode
 }) {
   return (
-    <section className=" container mx-auto">
-      <div className="max-w-4xl mx-auto py-10">
+    <section className="container mx-auto">
+      <div className="mx-auto max-w-5xl py-10 lg:py-16">
         <ProfileHeader />
-        <div className="grid grid-cols-1 lg:grid-cols-[16rem_1fr]  py-10">
-          <aside className="relative  w-full">
+        <div className="mt-8 grid grid-cols-1 gap-6 border-t border-border-gray pt-8 lg:mt-10 lg:grid-cols-[13rem_1fr] lg:gap-12 lg:pt-10">
+          <aside className="relative w-full">
             <ProfileNavMenu />
           </aside>
-          <div className="max-lg:mt-6 border-[1px] border-muted p-4">
-            {children}
-          </div>
+          <div className="min-w-0">{children}</div>
         </div>
       </div>
     </section>

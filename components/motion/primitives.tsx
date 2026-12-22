@@ -12,9 +12,17 @@ import {
 import { EASE_OUT, springs } from "@/lib/motion/tokens"
 import { cn } from "@/lib/utils"
 
+const PERSISTENT_SECTIONS = ["/profile"]
+
+const transitionKeyFor = (pathname: string) =>
+  PERSISTENT_SECTIONS.find(
+    (section) => pathname === section || pathname.startsWith(`${section}/`)
+  ) ?? pathname
+
 /** Smoothly fades and lifts page content on route transitions (skips initial SSR load). */
 export function PageShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const transitionKey = transitionKeyFor(pathname)
   const first = React.useRef(true)
   const skip = first.current
 
@@ -24,7 +32,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.main
-      key={pathname}
+      key={transitionKey}
       initial={skip ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.38, ease: EASE_OUT }}

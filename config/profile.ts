@@ -1,22 +1,35 @@
-export const Profilelinks = [
+export type ProfileLink = {
+  label: string
+  link: string
+  description: string
+  aliases?: string[]
+}
+
+export const Profilelinks: ProfileLink[] = [
   {
-    label: "My Avion account",
+    label: "My Avion Account",
     link: "/profile",
-    desc: "update your avion profile",
+    description: "Manage your Avion profile and shipping details",
+    aliases: ["/profile/my-avion-account"],
   },
   {
-    label: "orders",
+    label: "Orders",
     link: "/profile/orders",
-    desc: "your order history",
+    description: "Track deliveries and review your order history",
   },
   {
-    label: "inbox",
+    label: "Inbox",
     link: "/profile/inbox",
-    desc: "your lastest inbox messages",
+    description: "Delivery updates, studio previews, and workshop notes",
   },
   {
-    label: "saved items",
+    label: "Saved Items",
     link: "/profile/saved-items",
-    desc: "your saved items",
+    description: "Pieces you saved to your favourites",
   },
 ]
+
+export const resolveProfileLink = (pathname: string): ProfileLink =>
+  Profilelinks.find(
+    (entry) => entry.link === pathname || entry.aliases?.includes(pathname)
+  ) ?? Profilelinks[0]

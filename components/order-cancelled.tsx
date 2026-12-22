@@ -22,7 +22,7 @@ const OrderCancelled = () => {
   ]
 
   return (
-    <div className="space-y-2">
+    <div className="divide-y divide-border-gray">
       {cancelledOrders.map((order) => (
         <OrderItem
           key={order.orderNumber}

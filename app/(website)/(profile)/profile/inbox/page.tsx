@@ -3,8 +3,12 @@
 import React, { useState } from "react"
 import { InboxMessage, INITIAL_INBOX_MESSAGES } from "@/data/inbox"
 
-import { Button } from "@/components/ui/button"
+import { RevealGroup } from "@/components/motion/reveal"
 import ProfileInboxwidget from "@/components/profile-inbox-widget"
+import {
+  ProfileListAction,
+  ProfileListBar,
+} from "@/components/profile-list-bar"
 
 const InboxPage = () => {
   const [messages, setMessages] = useState<InboxMessage[]>(
@@ -28,36 +32,34 @@ const InboxPage = () => {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between pb-1">
-        <p className="text-sm text-light-text">
-          {unreadCount > 0
+    <RevealGroup className="space-y-4">
+      <ProfileListBar
+        summary={
+          unreadCount > 0
             ? `${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"}`
-            : "All caught up"}
-        </p>
-        {unreadCount > 0 && (
-          <Button
-            type="button"
-            variant="link"
-            onClick={handleMarkAllRead}
-            className="text-sm text-dark-primary underline underline-offset-4 p-0 h-auto"
-          >
-            Mark all as read
-          </Button>
-        )}
-      </div>
+            : "All caught up"
+        }
+        action={
+          unreadCount > 0 && (
+            <ProfileListAction onClick={handleMarkAllRead}>
+              Mark all as read
+            </ProfileListAction>
+          )
+        }
+      />
 
       <div className="space-y-3">
         {messages.map((message) => (
-          <ProfileInboxwidget
-            key={message.id}
-            message={message}
-            expanded={expandedId === message.id}
-            onToggle={() => handleToggle(message.id)}
-          />
+          <div key={message.id} data-reveal>
+            <ProfileInboxwidget
+              message={message}
+              expanded={expandedId === message.id}
+              onToggle={() => handleToggle(message.id)}
+            />
+          </div>
         ))}
       </div>
-    </div>
+    </RevealGroup>
   )
 }
 

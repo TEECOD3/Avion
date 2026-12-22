@@ -30,37 +30,40 @@ const SavedItem = ({ product = PRODUCTS[0], onRemove }: Props) => {
   }
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-[1.5fr_1fr] mt-1 gap-x-5 items-center py-4 border-b border-border-gray">
-      <div className="flex gap-x-6 items-center">
+    <div
+      data-reveal
+      className="grid grid-cols-1 items-center gap-4 py-5 sm:grid-cols-[1fr_auto]"
+    >
+      <div className="flex items-center gap-x-5">
         <Link
           href={`/product-listing/product/${product.id}`}
-          className="h-[180px] lg:size-[140px] relative max-lg:w-full shrink-0 bg-light-gray overflow-hidden"
+          className="relative size-[110px] shrink-0 overflow-hidden bg-light-gray lg:size-[130px]"
         >
           <Image
             src={product.image}
             alt={product.name}
-            className="object-cover object-center hover:scale-105 transition-transform duration-300"
+            className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
             fill
-            sizes="150px"
+            sizes="140px"
           />
         </Link>
-        <div className="lg:flex hidden flex-col gap-y-2 max-lg:w-full lg:max-w-[16rem] text-dark-primary">
+        <div className="flex min-w-0 flex-col gap-y-1.5 text-dark-primary">
           <Link
             href={`/product-listing/product/${product.id}`}
-            className="text-xl font-clash-display hover:underline underline-offset-4"
+            className="truncate font-clash-display text-lg underline-offset-4 hover:underline lg:text-xl"
           >
             {product.name}
           </Link>
-          <p className="text-sm text-light-text line-clamp-2">
+          <p className="line-clamp-2 max-w-md text-xs text-light-text sm:text-sm">
             {product.description}
           </p>
-          <div className="flex items-center gap-x-4 pt-1">
-            <span className="font-clash-display">£{product.price}</span>
+          <div className="flex items-center gap-x-4 pt-0.5">
+            <span className="font-clash-display text-sm">£{product.price}</span>
             {onRemove && (
               <button
                 type="button"
                 onClick={onRemove}
-                className="inline-flex items-center gap-1 text-xs text-light-text hover:text-destructive transition-colors"
+                className="inline-flex items-center gap-1 text-xs text-light-text transition-colors hover:text-destructive"
               >
                 <Trash2 className="size-3.5" />
                 <span>Remove</span>
@@ -69,37 +72,17 @@ const SavedItem = ({ product = PRODUCTS[0], onRemove }: Props) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-y-4 lg:flex-row lg:items-center lg:place-content-center">
-        <div className="flex lg:hidden flex-col gap-y-2 max-lg:w-full text-dark-primary">
-          <span className="text-lg font-clash-display">{product.name}</span>
-          <p className="text-xs text-light-text line-clamp-2">
-            {product.description}
-          </p>
-          <div className="flex items-center justify-between">
-            <span className="font-clash-display">£{product.price}</span>
-            {onRemove && (
-              <button
-                type="button"
-                onClick={onRemove}
-                className="inline-flex items-center gap-1 text-xs text-light-text hover:text-destructive transition-colors"
-              >
-                <Trash2 className="size-3.5" />
-                <span>Remove</span>
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="max-lg:flex max-lg:flex-col flex w-full items-center gap-4 justify-end">
-          <QuantityButton value={quantity} onChange={setQuantity} />
-          <Button
-            type="button"
-            variant="blue"
-            onClick={handleAdd}
-            className="rounded-none text-white px-5 py-5 text-sm shrink-0"
-          >
-            Add to cart
-          </Button>
-        </div>
+
+      <div className="flex items-center gap-3 sm:justify-end">
+        <QuantityButton value={quantity} onChange={setQuantity} />
+        <Button
+          type="button"
+          variant="blue"
+          onClick={handleAdd}
+          className="h-auto shrink-0 rounded-none px-5 py-3 text-sm text-white"
+        >
+          Add to cart
+        </Button>
       </div>
     </div>
   )

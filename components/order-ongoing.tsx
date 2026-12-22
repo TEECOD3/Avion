@@ -9,7 +9,7 @@ const OrderOngoing = () => {
       orderNumber: "AVN-8492",
       orderDate: "18 Dec 2026",
       status: "Out for delivery",
-      statusTone: "info" as const,
+      statusTone: "brand" as const,
     },
     {
       product: getProductById("terracotta-ribbed-planter") ?? PRODUCTS[1],
@@ -28,7 +28,7 @@ const OrderOngoing = () => {
   ]
 
   return (
-    <div className="space-y-2">
+    <div className="divide-y divide-border-gray">
       {ongoingOrders.map((order) => (
         <OrderItem
           key={order.orderNumber}

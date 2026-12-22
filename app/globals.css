@@ -83,3 +83,16 @@
 .styled-scrollbar::-webkit-scrollbar-thumb {
   @apply bg-gray-400 rounded-full;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    animation: reveal-failsafe 0.01s 1.6s forwards;
+  }
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
